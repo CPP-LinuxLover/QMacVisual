@@ -1,4 +1,9 @@
 # Helper for declaring a QMacVisual plugin (a runtime-loaded DLL).
+#
+# Output layout mirrors the main application:
+#   Bin/<Config>/Plugins/<target>.dll       (OUTPUT_SUBDIR defaults to Plugins)
+#   Bin/<Config>/ExtLibrary/<target>.dll    (when OUTPUT_SUBDIR=ExtLibrary)
+#   Bin/<Config>/lib/<target>.lib           (import library)
 function(qmv_add_plugin TARGET)
     cmake_parse_arguments(ARG "" "OUTPUT_SUBDIR"
         "DEFINES;QT_MODULES;INCLUDES;SOURCES;HEADERS;UIS;QRC" ${ARGN})
@@ -19,27 +24,21 @@ function(qmv_add_plugin TARGET)
     endif()
 
     target_include_directories(${TARGET} PRIVATE
-        "${QMACVISUAL_SOURCE_ROOT}/QMainPro/QMacVisual/include"
+        ${OpenCV_INCLUDE_DIRS}
+        "${QMACVISUAL_MINDVISION_INCLUDE_DIR}"
         ${ARG_INCLUDES}
     )
 
     target_link_libraries(${TARGET} PRIVATE
         ${ARG_QT_MODULES}
-        "$<IF:$<CONFIG:Debug>,${QMACVISUAL_OPENCV_LIB_DEBUG},${QMACVISUAL_OPENCV_LIB_RELEASE}>"
+        ${OpenCV_LIBS}
     )
 
-    set(_out_dir "${QMACVISUAL_OUTPUT_DIR}/${ARG_OUTPUT_SUBDIR}")
-    foreach(_cfg Debug Release RelWithDebInfo MinSizeRel)
-        string(TOUPPER "${_cfg}" _CFG)
-        set_target_properties(${TARGET} PROPERTIES
-            RUNTIME_OUTPUT_DIRECTORY_${_CFG} "${_out_dir}"
-            LIBRARY_OUTPUT_DIRECTORY_${_CFG} "${_out_dir}"
-            ARCHIVE_OUTPUT_DIRECTORY_${_CFG} "${QMACVISUAL_OUTPUT_DIR}/lib"
-        )
-    endforeach()
     set_target_properties(${TARGET} PROPERTIES
-        RUNTIME_OUTPUT_DIRECTORY "${_out_dir}"
-        LIBRARY_OUTPUT_DIRECTORY "${_out_dir}"
-        ARCHIVE_OUTPUT_DIRECTORY "${QMACVISUAL_OUTPUT_DIR}/lib"
+        RUNTIME_OUTPUT_DIRECTORY "${QMACVISUAL_OUTPUT_ROOT}/$<CONFIG>/${ARG_OUTPUT_SUBDIR}"
+        LIBRARY_OUTPUT_DIRECTORY "${QMACVISUAL_OUTPUT_ROOT}/$<CONFIG>/${ARG_OUTPUT_SUBDIR}"
+        ARCHIVE_OUTPUT_DIRECTORY "${QMACVISUAL_OUTPUT_ROOT}/$<CONFIG>/lib"
     )
+
+    set_property(GLOBAL APPEND PROPERTY QMACVISUAL_RUNTIME_TARGETS ${TARGET})
 endfunction()

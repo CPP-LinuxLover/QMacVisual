@@ -1,98 +1,142 @@
-# QMacVisual (CMake + Qt 6.10.3)
+# QMacVisual（CMake + Qt 6.10.3 + OpenCV 5.0）
 
-本项目由原 Visual Studio / Qt VS Tools 工程转换为 CMake 工程，Qt 依赖已切换为本地安装的 **Qt 6.10.3 (msvc2022_64)**。
+QMacVisual 是一个视觉流程编辑与检测软件。本仓库为**单仓标准结构**（参考 AXStudio 的目录组织，但不拆分 Core / Extensions 两个仓库），由原来的 Visual Studio / Qt VS Tools 工程演进而来。
+
+- 主程序：`src/app/` → `Bin/<Config>/QMacVisual.exe`
+- 插件：`src/plugins/<分类>/<插件>/` → `Bin/<Config>/Plugins/*.dll`
+- 第三方 SDK：`third_party/`
+- 运行数据：`resources/data/`
+- 文档：`docs/`
+- 构建中间产物：`out/build/<preset>/`（不污染源码树）
+
+## 目录结构
+
+```text
+QMacVisual/
+├── CMakeLists.txt                   顶层构建入口
+├── CMakePresets.json                windows-debug / windows-release / windows-relwithdebinfo
+├── cmake/
+│   ├── ProjectOptions.cmake         全局选项、C++ 标准、输出目录（Bin/<Config>）
+│   ├── Dependencies.cmake           Qt 6.10 / OpenCV 5.0 / MindVision 集中查找
+│   ├── QMacVisualPlugin.cmake       插件构建辅助函数
+│   └── QMacVisualDeploy.cmake       运行环境部署（Qt/OpenCV5/MindVision/数据）
+├── src/
+│   ├── app/                         主程序（原 QMainPro/QMacVisual）
+│   └── plugins/                     全部插件（原 QPlugins，按分类组织）
+├── third_party/
+│   ├── mindvision/                  MindVision 相机 SDK（include / lib / bin）
+│   └── DAM-E3021N/                  相关采集卡 SDK 资料
+├── resources/
+│   └── data/                        运行数据（Camera/Database/Image/Log/Parameters/TestImg）
+├── scripts/
+│   └── build.ps1                    便捷构建脚本
+├── docs/                            使用说明书等文档
+├── out/build/<preset>/              构建中间产物（gitignore）
+└── Bin/<Config>/                    自包含运行目录（gitignore）
+```
 
 ## 环境要求
 
-- CMake >= 3.21
-- MSVC x64（Visual Studio 2022 / 2026）
-- Qt 6.10.3 msvc2022_64，默认路径：`F:/Qt/6.10.3/msvc2022_64`
-  - 如本机路径不同，配置时传入 `-DQT610_ROOT=<Qt路径>`
-- 项目自带第三方依赖：
-  - OpenCV 4.6：`QMainPro/QMacVisual/include`、`QMainPro/QMacVisual/lib/{debug,release}`
-  - MindVision 相机 SDK：`QMainPro/QMacVisual/CommTools/Camera/MindVision`
+- CMake >= 3.21（推荐 3.25+）
+- Visual Studio 2022 / 2026，MSVC x64
+- Ninja（Visual Studio 自带）
+- Qt 6.10.x `msvc2022_64`，默认：`F:/Qt/6.10.3/msvc2022_64`
+- OpenCV 5.0.0 本地安装，默认：`D:/VS26Project/OpenCV50/install`
+  - 包含模块：core、imgproc、imgcodecs、highgui、objdetect、calib、features、video、photo、dnn、ml、wechat_qrcode、xobjdetect、stitching 及其依赖模块
+  - 也支持自动回退查找 `D:/VS26Project/AXStudio/extensions/third_party/opencv/install`
+- MindVision SDK 头文件已随仓库放在 `third_party/mindvision/`；`MVCAMSDK_X64.dll` 为**可选**运行库，通过 `QLibrary` 动态加载，仅在连接 MindVision 相机时使用
 
 ## 配置与构建
 
-### Ninja（推荐，单配置）
+### 使用 CMake Presets（推荐）
+
+在 “Developer Command Prompt for VS” 或已执行 `vcvars64.bat` 的终端中：
 
 ```bat
-call "C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat"
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-cmake --build build --parallel
+cmake --preset windows-release
+cmake --build --preset windows-release --parallel
 ```
 
-调试构建：
+Debug 构建：
 
 ```bat
-cmake -S . -B build-debug -G Ninja -DCMAKE_BUILD_TYPE=Debug
-cmake --build build-debug --parallel
+cmake --preset windows-debug
+cmake --build --preset windows-debug --parallel
 ```
 
-### Visual Studio 生成器（多配置）
+也可以使用脚本（自动定位 vcvars64）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Config Release
+powershell -ExecutionPolicy Bypass -File scripts\build.ps1 -Config Debug
+```
+
+### 手动指定依赖路径
 
 ```bat
-cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DQT610_ROOT=F:/Qt/6.10.3/msvc2022_64
-cmake --build build --config Release --parallel
-```
-
-> CMake 会自动在 `QT610_ROOT/lib/cmake/Qt6/Qt6Config.cmake` 查找 Qt 6.10。
-
-## 构建产物
-
-- 主程序：`build/bin/QMacVisual.exe`
-- 插件：`build/bin/Plugins/*.dll`
-- 扩展库示例：`build/bin/ExtLibrary/ExtLibraryCase.dll`
-- 插件导入库：`build/bin/lib/`
-
-## 运行环境自动部署
-
-构建 `QMacVisual` 后会自动执行 `cmake/QMacVisualDeploy.cmake` 完成运行环境部署，`build/bin/QMacVisual.exe` 可直接运行，无需手动拷贝 DLL 或数据目录。部署内容：
-
-- 使用本地 Qt 6.10.3 的 `windeployqt` 部署 Qt 运行库和插件（platforms、sqldrivers、styles 等）
-- 复制本地已有的 OpenCV 运行库：Release 使用 `opencv_world460.dll`，Debug 使用 `opencv_world460d.dll`
-- 复制本地已有的相机 SDK：`MVCAMSDK_X64.dll`
-- 复制本地已有的运行数据目录：`Camera`、`Database`、`Image`、`Log`、`Parameters`、`TestImg`（程序通过当前工作目录读取 `Parameters/` 和 `Database/`，所以直接双击 `build/bin/QMacVisual.exe` 即可）
-
-默认优先使用本机已有环境：
-
-```text
-F:/Qt/6.10.3/msvc2022_64
-D:/VS22Project/Vision/QSoftExe/Release    (opencv_world460.dll、MVCAMSDK_X64.dll、运行数据目录)
-D:/VS22Project/Vision/QSoftExe/Debug      (opencv_world460d.dll)
-```
-
-如本机路径不同，可在配置时覆盖以下缓存变量：
-
-```bat
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release ^
+cmake -S . -B out/build/custom -G Ninja -DCMAKE_BUILD_TYPE=Release ^
   -DQT610_ROOT=F:/Qt/6.10.3/msvc2022_64 ^
-  -DQMACVISUAL_VISION_ROOT=D:/VS22Project/Vision
+  -DOpenCV_DIR=D:/VS26Project/OpenCV50/install
+cmake --build out/build/custom --parallel
 ```
 
-其他可覆盖项：`QMACVISUAL_RUNTIME_RELEASE_DIR`、`QMACVISUAL_RUNTIME_DEBUG_DIR`、`QMACVISUAL_OPENCV_DLL_RELEASE`、`QMACVISUAL_OPENCV_DLL_DEBUG`、`QMACVISUAL_MVCAM_DLL_RELEASE`、`QMACVISUAL_RUNTIME_DATA_DIR`。
+常用缓存变量：
 
-可选开关：
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `QT610_ROOT` | `F:/Qt/6.10.3/msvc2022_64` | Qt 6.10.x 安装前缀 |
+| `QMACVISUAL_OPENCV5_DIR` / `OpenCV_DIR` | `D:/VS26Project/OpenCV50/install` | OpenCV 5.0 安装前缀 |
+| `QMACVISUAL_OPENCV5_BIN_DIR` | `<OpenCV>/x64/vc18/bin` | OpenCV 5 运行库目录 |
+| `QMACVISUAL_MINDVISION_ROOT` | `third_party/mindvision` | MindVision SDK 根目录 |
+| `QMACVISUAL_RUNTIME_DATA_DIR` | `resources/data` | 运行数据目录 |
+| `QMACVISUAL_DEPLOY_RUNTIME` | `ON` | 是否自动部署运行环境 |
+| `QMACVISUAL_DEPLOY_TEST_IMAGES` | `ON` | 是否复制较大的 `TestImg` 示例数据 |
+| `QMACVISUAL_BUILD_SCRIPTEDIT` | `OFF` | 旧 ScriptEdit 插件依赖 Qt Script，Qt 6 下默认不构建 |
 
-- `-DQMACVISUAL_DEPLOY_RUNTIME=OFF`：关闭自动部署
-- `-DQMACVISUAL_DEPLOY_TEST_IMAGES=OFF`：不复制较大的 `TestImg` 示例数据目录
+## 构建产物与运行
 
-## 项目结构
+构建完成后产物统一输出到 `Bin/<Config>/`，可直接双击或从 Visual Studio / 任意工作目录运行：
 
 ```text
-CMakeLists.txt                      顶层 CMake 工程
-cmake/QMacVisualPlugin.cmake        插件构建辅助函数
-QMainPro/QMacVisual/                主程序（CMakeLists.txt）
-QPlugins/<分类>/<插件>/             52 个可构建插件（各自 CMakeLists.txt）
-RelatedSDKs/                        相关相机 SDK 资料
+Bin/Release/  （或 Bin/Debug/）
+├── QMacVisual.exe
+├── Plugins/*.dll
+├── ExtLibrary/ExtLibraryCase.dll
+├── lib/                         导入库
+├── Qt6*.dll / platforms / sqldrivers / ...   windeployqt 部署
+├── opencv_*500.dll（Debug 为 *500d.dll）     OpenCV 5.0 运行库
+├── MVCAMSDK_X64.dll              MindVision 相机 SDK
+└── Camera/ Database/ Image/ Log/ Parameters/ TestImg
 ```
 
-## 由原工程转换时的调整
+主程序启动时会把工作目录切换到 exe 所在目录，并以相对路径解析 `Plugins/`、`Parameters/`、`Database/` 等目录。
 
-1. 移除原有的 `.sln`、`.vcxproj`、`.vcxproj.filters`、`.vcxproj.user` 及 `.props` 文件，改由 CMakeLists.txt 管理主程序和全部插件。
-2. Qt 模块统一通过 `find_package(Qt6 6.10 REQUIRED COMPONENTS ...)` 引用本地 Qt 6.10.3；主程序额外链接 `Qt6::Core5Compat`（`QTextCodec`）。
-3. 修正 `QMainPro/QMacVisual/FlowListWidget.h` 中错误的头文件引用：`<Qt3DInput\QMouseEvent>` → `<QMouseEvent>`。
-4. 移除 `frmCameraSetUp.h`、`frmImageSource.h` 中依赖相对路径的 `#pragma comment(lib, "./CommTools/.../MVCAMSDK_X64.lib")`，改为在 CMake 中链接 `MVCAMSDK_X64.lib`。
-5. 补充提交原本未纳入版本控制的 OpenCV 导入库：`QMainPro/QMacVisual/lib/debug/opencv_world460d.lib`、`QMainPro/QMacVisual/lib/release/opencv_world460.lib`。
-6. `QPlugins/LogicalTools/ScriptEdit` 依赖 Qt Script（`QScriptEngine`），Qt 6 已移除该模块，因此默认不参与构建（源码保留，选项 `QMACVISUAL_BUILD_SCRIPTEDIT` 默认 OFF）。
-7. `RelatedSDKs` 中超过 GitHub 单文件 100 MB 限制的 MindVision 安装包未纳入仓库。
+### 运行环境自动部署
+
+顶层 `qmv_deploy_runtime`（ALL 目标）在所有插件链接完成后执行 `cmake/QMacVisualDeploy.cmake`：
+
+1. 使用本地 Qt 6.10.3 的 `windeployqt` 部署对应配置的 Qt 运行库和插件；
+2. 清理目标目录中旧的 OpenCV DLL（包括历史遗留的 `opencv_world460*.dll`），再按 Debug/Release 复制匹配的 `opencv_*500*.dll` / `opencv_*500d.dll`，避免 Debug/Release 混用；
+3. 如果 `third_party/mindvision/bin/MVCAMSDK_X64.dll` 存在，则复制到运行目录（可选）；
+4. 从 `resources/data/` 复制运行数据目录。
+
+若 OpenCV 5 必需文件缺失，配置/部署阶段会直接报错，不再产出缺少 DLL 的不可运行程序。`MVCAMSDK_X64.dll` 缺失不会影响程序启动，只会在使用 MindVision 相机功能时提示不可用。
+
+### MindVision 相机 SDK 动态加载
+
+主程序和 `A_ImageSource` 插件不再直接链接 `MVCAMSDK_X64.lib`，而是通过 `src/common/mindvision/MindVisionApi` 使用 `QLibrary` 动态加载 `MVCAMSDK_X64.dll`：
+
+- 程序启动时不要求 DLL 存在，PE 导入表中没有 `MVCAMSDK_X64.dll`
+- 首次调用相机接口时才尝试加载 DLL
+- 查找顺序：环境变量 `QMACVISUAL_MVCAMSDK_PATH` → 程序所在目录 `MVCAMSDK_X64.dll` → 系统 `PATH`
+- DLL 不存在时接口返回失败状态（`CAMERA_STATUS_NOT_INITIALIZED`），不会导致进程启动失败
+- 可在 `Bin/<Config>/` 放置 `MVCAMSDK_X64.dll`，或通过环境变量指定其完整路径
+
+## 从旧工程迁移的调整
+
+1. 使用 CMake + Presets 替换原 `.sln` / `.vcxproj`，所有目标输出到 `Bin/<Config>`。
+2. 源码目录标准化为 `src/app` 与 `src/plugins`，插件内部相对资源引用保持不变。
+3. OpenCV 4.6 的内置头文件与 `opencv_world460(d).lib` 已移除，统一通过 `find_package(OpenCV 5.0 CONFIG REQUIRED)` 引用本地 OpenCV 5.0；适配了 OpenCV 5 的 API 变化（`geometry.hpp`、`cv::*` 常量、`BarcodeDetector` / `WeChatQRCode` / `HOGDescriptor` / `cv::SVD` 等）。
+4. MindVision SDK 去重并集中到 `third_party/mindvision/`，主程序和 `A_ImageSource` 插件通过 `src/common/mindvision` 动态加载 `MVCAMSDK_X64.dll`，不再对 SDK DLL 产生启动强依赖。
+5. Qt 6 不提供 Qt Script，`ScriptEdit` 插件源码保留在 `src/plugins/LogicalTools/ScriptEdit`，默认不参与构建。
+6. 运行数据从原 `D:/VS22Project/Vision/QSoftExe/Release` 迁移到 `resources/data/`，不再依赖旧工程目录。
