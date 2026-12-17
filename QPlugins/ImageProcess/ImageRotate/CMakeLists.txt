@@ -1,0 +1,38 @@
+# CMake definition for plugin ImageRotate
+qmv_add_plugin(ImageRotate
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        IMAGEROTATE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmImageRotate.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageItem.cpp
+        ImageRotate.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        imagerotate_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        frmImageRotate.h
+        ImageRotate.h
+    UIS
+        frmImageRotate.ui
+    QRC
+        sub_res.qrc
+)

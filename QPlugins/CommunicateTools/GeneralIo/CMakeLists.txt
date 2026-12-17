@@ -1,0 +1,29 @@
+# CMake definition for plugin GeneralIo
+qmv_add_plugin(GeneralIo
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        GENERALIO_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Network
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmGeneralIo.cpp
+        mytitlebar.cpp
+        Toolnterface.cpp
+        GeneralIo.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        generalio_global.h
+        Toolnterface.h
+        QToolBase.h
+        frmGeneralIo.h
+        mytitlebar.h
+        GeneralIo.h
+    UIS
+        frmGeneralIo.ui
+    QRC
+        sub_res.qrc
+)

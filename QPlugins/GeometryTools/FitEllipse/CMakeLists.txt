@@ -1,0 +1,38 @@
+# CMake definition for plugin FitEllipse
+qmv_add_plugin(FitEllipse
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        FITELLIPSE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmFitEllipse.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        FitEllipse.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        fitellipse_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmFitEllipse.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        FitEllipse.h
+    UIS
+        frmFitEllipse.ui
+    QRC
+        sub_res.qrc
+)

@@ -1,0 +1,38 @@
+# CMake definition for plugin MeasureCalibration
+qmv_add_plugin(MeasureCalibration
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        MEASURECALIBRATION_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmMeasureCalibration.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        MeasureCalibration.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        measurecalibration_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmMeasureCalibration.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        MeasureCalibration.h
+    UIS
+        frmMeasureCalibration.ui
+    QRC
+        sub_res.qrc
+)

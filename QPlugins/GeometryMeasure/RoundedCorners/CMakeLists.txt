@@ -1,0 +1,38 @@
+# CMake definition for plugin RoundedCorners
+qmv_add_plugin(RoundedCorners
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        ROUNDEDCORNERS_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        frmRoundedCorners.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        RoundedCorners.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        roundedcorners_global.h
+        Toolnterface.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        QGraphicsScenes.h
+        QGraphicsViews.h
+        frmRoundedCorners.h
+        mytitlebar.h
+        QToolBase.h
+        RoundedCorners.h
+    UIS
+        frmRoundedCorners.ui
+    QRC
+        sub_res.qrc
+)

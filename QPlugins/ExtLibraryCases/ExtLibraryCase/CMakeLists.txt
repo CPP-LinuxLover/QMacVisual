@@ -1,0 +1,38 @@
+# CMake definition for plugin ExtLibraryCase
+qmv_add_plugin(ExtLibraryCase
+    OUTPUT_SUBDIR ExtLibrary
+    DEFINES
+        EXTLIBRARYCASE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ImageItem.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        frmExtLibraryCase.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        ExtLibraryCase.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        extlibrarycase_global.h
+        Toolnterface.h
+        BaseItem.h
+        ControlItem.h
+        QGraphicsScenes.h
+        frmExtLibraryCase.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QToolBase.h
+        ExtLibraryCase.h
+    UIS
+        frmExtLibraryCase.ui
+    QRC
+        sub_res.qrc
+)

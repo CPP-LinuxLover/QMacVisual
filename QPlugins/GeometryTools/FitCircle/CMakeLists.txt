@@ -1,0 +1,38 @@
+# CMake definition for plugin FitCircle
+qmv_add_plugin(FitCircle
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        FITCIRCLE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmFitCircle.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        FitCircle.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        fitcircle_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmFitCircle.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        FitCircle.h
+    UIS
+        frmFitCircle.ui
+    QRC
+        sub_res.qrc
+)

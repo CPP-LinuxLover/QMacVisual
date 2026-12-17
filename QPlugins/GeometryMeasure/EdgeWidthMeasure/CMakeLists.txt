@@ -1,0 +1,38 @@
+# CMake definition for plugin Z_EdgeWidthMeasure
+qmv_add_plugin(Z_EdgeWidthMeasure
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        Z_EDGEWIDTHMEASURE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmEdgeWidthMeasure.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        EdgeWidthMeasure.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        edgewidthmeasure_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmEdgeWidthMeasure.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        EdgeWidthMeasure.h
+    UIS
+        frmEdgeWidthMeasure.ui
+    QRC
+        sub_res.qrc
+)

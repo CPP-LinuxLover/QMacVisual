@@ -1,0 +1,38 @@
+# CMake definition for plugin ImageRepair
+qmv_add_plugin(ImageRepair
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        IMAGEREPAIR_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmImageRepair.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageItem.cpp
+        ImageRepair.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        imagerepair_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        frmImageRepair.h
+        ImageRepair.h
+    UIS
+        frmImageRepair.ui
+    QRC
+        sub_res.qrc
+)

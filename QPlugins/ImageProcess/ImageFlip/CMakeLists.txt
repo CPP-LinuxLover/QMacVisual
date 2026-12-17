@@ -1,0 +1,38 @@
+# CMake definition for plugin ImageFlip
+qmv_add_plugin(ImageFlip
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        IMAGEFLIP_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmImageFlip.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageFlip.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        imageflip_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        frmImageFlip.h
+        ImageFlip.h
+    UIS
+        frmImageFlip.ui
+    QRC
+        sub_res.qrc
+)

@@ -1,0 +1,38 @@
+# CMake definition for plugin ImageClarity
+qmv_add_plugin(ImageClarity
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        IMAGECLARITY_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmImageClarity.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageClarity.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        imageclarity_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        frmImageClarity.h
+        ImageClarity.h
+    UIS
+        frmImageClarity.ui
+    QRC
+        sub_res.qrc
+)

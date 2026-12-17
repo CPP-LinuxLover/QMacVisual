@@ -1,0 +1,38 @@
+# CMake definition for plugin Brightness
+qmv_add_plugin(Brightness
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        BRIGHTNESS_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ControlItem.cpp
+        frmBrightness.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        Brightness.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        brightness_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmBrightness.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        ControlItem.h
+        BaseItem.h
+        Brightness.h
+    UIS
+        frmBrightness.ui
+    QRC
+        sub_res.qrc
+)

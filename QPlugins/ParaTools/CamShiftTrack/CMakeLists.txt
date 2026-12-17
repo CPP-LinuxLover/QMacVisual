@@ -1,0 +1,38 @@
+# CMake definition for plugin CamShiftTrack
+qmv_add_plugin(CamShiftTrack
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        CAMSHIFTTRACK_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ControlItem.cpp
+        frmCamShiftTrack.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        CamShiftTrack.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        camshifttrack_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmCamShiftTrack.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        ControlItem.h
+        BaseItem.h
+        CamShiftTrack.h
+    UIS
+        frmCamShiftTrack.ui
+    QRC
+        sub_res.qrc
+)

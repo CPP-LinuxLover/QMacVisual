@@ -1,0 +1,38 @@
+# CMake definition for plugin Z_Classifier
+qmv_add_plugin(Z_Classifier
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        Z_CLASSIFIER_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ControlItem.cpp
+        frmClassifier.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        Classifier.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        classifier_global.h
+        Toolnterface.h
+        QToolBase.h
+        frmClassifier.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ControlItem.h
+        BaseItem.h
+        Classifier.h
+    UIS
+        frmClassifier.ui
+    QRC
+        sub_res.qrc
+)

@@ -1,0 +1,38 @@
+# CMake definition for plugin BlobDetector
+qmv_add_plugin(BlobDetector
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        BLOBDETECTOR_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ControlItem.cpp
+        frmBlobDetector.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        BlobDetector.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        blobdetector_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmBlobDetector.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ControlItem.h
+        BaseItem.h
+        BlobDetector.h
+    UIS
+        frmBlobDetector.ui
+    QRC
+        sub_res.qrc
+)

@@ -1,0 +1,38 @@
+# CMake definition for plugin PointLine
+qmv_add_plugin(PointLine
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        POINTLINE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmPointLine.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageItem.cpp
+        PointLine.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        pointline_global.h
+        Toolnterface.h
+        QToolBase.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        frmPointLine.h
+        mytitlebar.h
+        PointLine.h
+    UIS
+        frmPointLine.ui
+    QRC
+        sub_res.qrc
+)

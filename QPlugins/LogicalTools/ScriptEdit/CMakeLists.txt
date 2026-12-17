@@ -1,0 +1,33 @@
+# CMake definition for plugin ScriptEdit
+qmv_add_plugin(ScriptEdit
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        SCRIPTEDIT_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        codeeditor.cpp
+        gvariable.cpp
+        highlighter.cpp
+        Toolnterface.cpp
+        frmScriptEdit.cpp
+        mytitlebar.cpp
+        ScriptEdit.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        scriptedit_global.h
+        Toolnterface.h
+        frmScriptEdit.h
+        codeeditor.h
+        highlighter.h
+        mytitlebar.h
+        QToolBase.h
+        ScriptEdit.h
+    UIS
+        frmScriptEdit.ui
+    QRC
+        sub_res.qrc
+)

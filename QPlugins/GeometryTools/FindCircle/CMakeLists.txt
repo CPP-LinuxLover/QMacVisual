@@ -1,0 +1,38 @@
+# CMake definition for plugin FindCircle
+qmv_add_plugin(FindCircle
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        FINDCIRCLE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmFindCircle.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        FindCircle.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        findcircle_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmFindCircle.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        FindCircle.h
+    UIS
+        frmFindCircle.ui
+    QRC
+        sub_res.qrc
+)

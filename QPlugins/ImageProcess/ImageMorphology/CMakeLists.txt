@@ -1,0 +1,38 @@
+# CMake definition for plugin ImageMorphology
+qmv_add_plugin(ImageMorphology
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        IMAGEMORPHOLOGY_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmImageMorphology.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageMorphology.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        imagemorphology_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmImageMorphology.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageMorphology.h
+    UIS
+        frmImageMorphology.ui
+    QRC
+        sub_res.qrc
+)

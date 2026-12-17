@@ -1,0 +1,38 @@
+# CMake definition for plugin DistortionCalibration
+qmv_add_plugin(DistortionCalibration
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        DISTORTIONCALIBRATION_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmDistortionCalibration.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        DistortionCalibration.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        distortioncalibration_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmDistortionCalibration.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        DistortionCalibration.h
+    UIS
+        frmDistortionCalibration.ui
+    QRC
+        sub_res.qrc
+)

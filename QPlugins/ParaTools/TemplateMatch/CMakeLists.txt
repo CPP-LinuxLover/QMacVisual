@@ -1,0 +1,38 @@
+# CMake definition for plugin TemplateMatch
+qmv_add_plugin(TemplateMatch
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        TEMPLATEMATCH_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ImageItem.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        frmTemplateMatch.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        TemplateMatch.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        templatematch_global.h
+        Toolnterface.h
+        BaseItem.h
+        ControlItem.h
+        QGraphicsScenes.h
+        frmTemplateMatch.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QToolBase.h
+        TemplateMatch.h
+    UIS
+        frmTemplateMatch.ui
+    QRC
+        sub_res.qrc
+)

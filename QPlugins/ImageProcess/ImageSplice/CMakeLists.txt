@@ -1,0 +1,38 @@
+# CMake definition for plugin ImageSplice
+qmv_add_plugin(ImageSplice
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        IMAGESPLICE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmImageSplice.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageSplice.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        imagesplice_global.h
+        Toolnterface.h
+        QToolBase.h
+        frmImageSplice.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageSplice.h
+    UIS
+        frmImageSplice.ui
+    QRC
+        sub_res.qrc
+)

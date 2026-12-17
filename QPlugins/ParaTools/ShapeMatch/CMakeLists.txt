@@ -1,0 +1,42 @@
+# CMake definition for plugin ShapeMatch
+qmv_add_plugin(ShapeMatch
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        SHAPEMATCH_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    INCLUDES
+        MIPP
+    SOURCES
+        line2Dup.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        frmShapeMatch.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        ShapeMatch.cpp
+    HEADERS
+        gvariable.h
+        line2Dup.h
+        maininterface.h
+        shapematch_global.h
+        Toolnterface.h
+        BaseItem.h
+        ControlItem.h
+        frmShapeMatch.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsScenes.h
+        QGraphicsViews.h
+        QToolBase.h
+        ShapeMatch.h
+    UIS
+        frmShapeMatch.ui
+    QRC
+        sub_res.qrc
+)

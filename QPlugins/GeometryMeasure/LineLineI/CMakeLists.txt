@@ -1,0 +1,38 @@
+# CMake definition for plugin LineLineI
+qmv_add_plugin(LineLineI
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        LINELINEI_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmLineLineI.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageItem.cpp
+        LineLineI.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        linelinei_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        frmLineLineI.h
+        LineLineI.h
+    UIS
+        frmLineLineI.ui
+    QRC
+        sub_res.qrc
+)

@@ -1,0 +1,38 @@
+# CMake definition for plugin ERTCalibration
+qmv_add_plugin(ERTCalibration
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        ERTCALIBRATION_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmERTCalibration.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ERTCalibration.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        ertcalibration_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmERTCalibration.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ERTCalibration.h
+    UIS
+        frmERTCalibration.ui
+    QRC
+        sub_res.qrc
+)

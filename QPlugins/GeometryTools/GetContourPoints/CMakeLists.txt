@@ -1,0 +1,38 @@
+# CMake definition for plugin GetContourPoints
+qmv_add_plugin(GetContourPoints
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        GETCONTOURPOINTS_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmGetContourPoints.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        GetContourPoints.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        getcontourpoints_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        frmGetContourPoints.h
+        GetContourPoints.h
+    UIS
+        frmGetContourPoints.ui
+    QRC
+        sub_res.qrc
+)

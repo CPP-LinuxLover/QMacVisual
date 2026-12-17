@@ -1,0 +1,38 @@
+# CMake definition for plugin SelectShape
+qmv_add_plugin(SelectShape
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        SELECTSHAPE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        frmSelectShape.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        SelectShape.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        selectshape_global.h
+        Toolnterface.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        QGraphicsScenes.h
+        QGraphicsViews.h
+        frmSelectShape.h
+        mytitlebar.h
+        QToolBase.h
+        SelectShape.h
+    UIS
+        frmSelectShape.ui
+    QRC
+        sub_res.qrc
+)

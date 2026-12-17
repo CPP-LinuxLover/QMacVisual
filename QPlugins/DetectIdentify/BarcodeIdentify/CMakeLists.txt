@@ -1,0 +1,38 @@
+# CMake definition for plugin BarcodeIdentify
+qmv_add_plugin(BarcodeIdentify
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        BARCODEIDENTIFY_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        BaseItem.cpp
+        ControlItem.cpp
+        frmBarcodeIdentify.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BarcodeIdentify.cpp
+    HEADERS
+        barcodeidentify_global.h
+        gvariable.h
+        maininterface.h
+        QToolBase.h
+        Toolnterface.h
+        frmBarcodeIdentify.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ControlItem.h
+        BaseItem.h
+        BarcodeIdentify.h
+    UIS
+        frmBarcodeIdentify.ui
+    QRC
+        sub_res.qrc
+)

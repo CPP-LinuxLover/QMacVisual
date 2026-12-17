@@ -1,0 +1,38 @@
+# CMake definition for plugin QRcodeIdentify
+qmv_add_plugin(QRcodeIdentify
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        QRCODEIDENTIFY_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ImageItem.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        frmQRcodeIdentify.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        QRcodeIdentify.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        qrcodeidentify_global.h
+        QToolBase.h
+        Toolnterface.h
+        BaseItem.h
+        ControlItem.h
+        QGraphicsScenes.h
+        frmQRcodeIdentify.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QRcodeIdentify.h
+    UIS
+        frmQRcodeIdentify.ui
+    QRC
+        sub_res.qrc
+)

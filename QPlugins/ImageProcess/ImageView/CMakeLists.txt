@@ -1,0 +1,38 @@
+# CMake definition for plugin ImageView
+qmv_add_plugin(ImageView
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        IMAGEVIEW_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmImageView.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageView.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        imageview_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmImageView.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageView.h
+    UIS
+        frmImageView.ui
+    QRC
+        sub_res.qrc
+)

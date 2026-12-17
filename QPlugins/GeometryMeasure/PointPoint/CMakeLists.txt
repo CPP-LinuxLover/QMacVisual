@@ -1,0 +1,38 @@
+# CMake definition for plugin PointPoint
+qmv_add_plugin(PointPoint
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        POINTPOINT_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmPointPoint.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        PointPoint.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        pointpoint_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmPointPoint.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        PointPoint.h
+    UIS
+        frmPointPoint.ui
+    QRC
+        sub_res.qrc
+)

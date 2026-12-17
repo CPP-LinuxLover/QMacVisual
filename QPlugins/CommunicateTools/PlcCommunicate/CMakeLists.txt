@@ -1,0 +1,31 @@
+# CMake definition for plugin PlcCommunicate
+qmv_add_plugin(PlcCommunicate
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        PLCCOMMUNICATE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Network
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmPlcCommunicate.cpp
+        mytitlebar.cpp
+        PlcTcpSocket.cpp
+        Toolnterface.cpp
+        PlcCommunicate.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        PlcTcpSocket.h
+        plccommunicate_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmPlcCommunicate.h
+        mytitlebar.h
+        PlcCommunicate.h
+    UIS
+        frmPlcCommunicate.ui
+    QRC
+        sub_res.qrc
+)

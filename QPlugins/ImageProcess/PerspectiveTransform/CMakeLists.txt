@@ -1,0 +1,38 @@
+# CMake definition for plugin PerspectiveTransform
+qmv_add_plugin(PerspectiveTransform
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        PERSPECTIVETRANSFORM_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmPerspectiveTransform.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        ImageItem.cpp
+        PerspectiveTransform.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        perspectivetransform_global.h
+        Toolnterface.h
+        QToolBase.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        frmPerspectiveTransform.h
+        mytitlebar.h
+        PerspectiveTransform.h
+    UIS
+        frmPerspectiveTransform.ui
+    QRC
+        sub_res.qrc
+)

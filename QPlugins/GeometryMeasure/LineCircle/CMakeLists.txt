@@ -1,0 +1,38 @@
+# CMake definition for plugin LineCircle
+qmv_add_plugin(LineCircle
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        LINECIRCLE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmLineCircle.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        LineCircle.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        linecircle_global.h
+        QToolBase.h
+        Toolnterface.h
+        frmLineCircle.h
+        ImageItem.h
+        mytitlebar.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        BaseItem.h
+        ControlItem.h
+        LineCircle.h
+    UIS
+        frmLineCircle.ui
+    QRC
+        sub_res.qrc
+)

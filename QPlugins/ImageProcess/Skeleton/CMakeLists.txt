@@ -1,0 +1,38 @@
+# CMake definition for plugin Skeleton
+qmv_add_plugin(Skeleton
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        SKELETON_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        frmSkeleton.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Skeleton.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        skeleton_global.h
+        Toolnterface.h
+        BaseItem.h
+        ControlItem.h
+        ImageItem.h
+        QGraphicsScenes.h
+        QGraphicsViews.h
+        frmSkeleton.h
+        mytitlebar.h
+        QToolBase.h
+        Skeleton.h
+    UIS
+        frmSkeleton.ui
+    QRC
+        sub_res.qrc
+)

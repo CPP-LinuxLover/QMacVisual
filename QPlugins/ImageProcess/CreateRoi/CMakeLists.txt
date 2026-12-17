@@ -1,0 +1,38 @@
+# CMake definition for plugin CreateRoi
+qmv_add_plugin(CreateRoi
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        CREATEROI_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmCreateRoi.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        CreateRoi.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        createroi_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmCreateRoi.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        CreateRoi.h
+    UIS
+        frmCreateRoi.ui
+    QRC
+        sub_res.qrc
+)

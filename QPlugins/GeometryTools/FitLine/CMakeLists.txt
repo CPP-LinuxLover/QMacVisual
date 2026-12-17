@@ -1,0 +1,38 @@
+# CMake definition for plugin FitLine
+qmv_add_plugin(FitLine
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        FITLINE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmFitLine.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        FitLine.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        fitline_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmFitLine.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        FitLine.h
+    UIS
+        frmFitLine.ui
+    QRC
+        sub_res.qrc
+)

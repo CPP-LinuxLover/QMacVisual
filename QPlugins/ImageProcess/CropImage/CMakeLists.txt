@@ -1,0 +1,38 @@
+# CMake definition for plugin CropImage
+qmv_add_plugin(CropImage
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        CROPIMAGE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmCropImage.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        CropImage.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        cropimage_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmCropImage.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        CropImage.h
+    UIS
+        frmCropImage.ui
+    QRC
+        sub_res.qrc
+)

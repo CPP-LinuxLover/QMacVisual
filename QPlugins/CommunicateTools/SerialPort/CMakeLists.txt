@@ -1,0 +1,29 @@
+# CMake definition for plugin SerialPort
+qmv_add_plugin(SerialPort
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        SERIALPORT_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+        Qt6::SerialPort
+    SOURCES
+        Toolnterface.cpp
+        frmSerialPort.cpp
+        mytitlebar.cpp
+        SerialPort.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        serialport_global.h
+        Toolnterface.h
+        frmSerialPort.h
+        mytitlebar.h
+        QToolBase.h
+        SerialPort.h
+    UIS
+        frmSerialPort.ui
+    QRC
+        sub_res.qrc
+)

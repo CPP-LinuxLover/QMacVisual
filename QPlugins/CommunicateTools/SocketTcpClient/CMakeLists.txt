@@ -1,0 +1,29 @@
+# CMake definition for plugin SocketTcpClient
+qmv_add_plugin(SocketTcpClient
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        SOCKETTCPCLIENT_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Network
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        Toolnterface.cpp
+        frmSocketTcpClient.cpp
+        mytitlebar.cpp
+        SocketTcpClient.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        sockettcpclient_global.h
+        Toolnterface.h
+        frmSocketTcpClient.h
+        mytitlebar.h
+        QToolBase.h
+        SocketTcpClient.h
+    UIS
+        frmSocketTcpClient.ui
+    QRC
+        sub_res.qrc
+)

@@ -1,0 +1,29 @@
+# CMake definition for plugin SocketTcpServer
+qmv_add_plugin(SocketTcpServer
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        SOCKETTCPSERVER_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Network
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        Toolnterface.cpp
+        frmSocketTcpServer.cpp
+        mytitlebar.cpp
+        SocketTcpServer.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        sockettcpserver_global.h
+        Toolnterface.h
+        frmSocketTcpServer.h
+        mytitlebar.h
+        QToolBase.h
+        SocketTcpServer.h
+    UIS
+        frmSocketTcpServer.ui
+    QRC
+        sub_res.qrc
+)

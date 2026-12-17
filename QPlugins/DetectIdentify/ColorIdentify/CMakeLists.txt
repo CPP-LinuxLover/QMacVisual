@@ -1,0 +1,38 @@
+# CMake definition for plugin ColorIdentify
+qmv_add_plugin(ColorIdentify
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        COLORIDENTIFY_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        ControlItem.cpp
+        frmColorIdentify.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ColorIdentify.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        coloridentify_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmColorIdentify.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        ControlItem.h
+        BaseItem.h
+        ColorIdentify.h
+    UIS
+        frmColorIdentify.ui
+    QRC
+        sub_res.qrc
+)

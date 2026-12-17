@@ -1,0 +1,38 @@
+# CMake definition for plugin FindLine
+qmv_add_plugin(FindLine
+    OUTPUT_SUBDIR Plugins
+    DEFINES
+        FINDLINE_LIB
+    QT_MODULES
+        Qt6::Core
+        Qt6::Gui
+        Qt6::Widgets
+    SOURCES
+        frmFindLine.cpp
+        ImageItem.cpp
+        mytitlebar.cpp
+        QGraphicsScenes.cpp
+        QGraphicsViews.cpp
+        Toolnterface.cpp
+        BaseItem.cpp
+        ControlItem.cpp
+        FindLine.cpp
+    HEADERS
+        gvariable.h
+        maininterface.h
+        findline_global.h
+        Toolnterface.h
+        QToolBase.h
+        mytitlebar.h
+        frmFindLine.h
+        QGraphicsViews.h
+        QGraphicsScenes.h
+        ImageItem.h
+        BaseItem.h
+        ControlItem.h
+        FindLine.h
+    UIS
+        frmFindLine.ui
+    QRC
+        sub_res.qrc
+)
