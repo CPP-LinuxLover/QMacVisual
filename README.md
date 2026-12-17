@@ -45,11 +45,37 @@ cmake --build build --config Release --parallel
 - 扩展库示例：`build/bin/ExtLibrary/ExtLibraryCase.dll`
 - 插件导入库：`build/bin/lib/`
 
-运行前需要将 Qt 运行库部署到 `QMacVisual.exe` 所在目录（例如执行 `windeployqt build/bin/QMacVisual.exe`），并确保以下运行库与数据目录位于工作目录：
+## 运行环境自动部署
 
-- `opencv_world460.dll`（Debug 为 `opencv_world460d.dll`）
-- `MVCAMSDK_X64.dll`
-- 数据目录：`Camera`、`Database`、`Image`、`Log`、`Parameters`、`TestImg`
+构建 `QMacVisual` 后会自动执行 `cmake/QMacVisualDeploy.cmake` 完成运行环境部署，`build/bin/QMacVisual.exe` 可直接运行，无需手动拷贝 DLL 或数据目录。部署内容：
+
+- 使用本地 Qt 6.10.3 的 `windeployqt` 部署 Qt 运行库和插件（platforms、sqldrivers、styles 等）
+- 复制本地已有的 OpenCV 运行库：Release 使用 `opencv_world460.dll`，Debug 使用 `opencv_world460d.dll`
+- 复制本地已有的相机 SDK：`MVCAMSDK_X64.dll`
+- 复制本地已有的运行数据目录：`Camera`、`Database`、`Image`、`Log`、`Parameters`、`TestImg`（程序通过当前工作目录读取 `Parameters/` 和 `Database/`，所以直接双击 `build/bin/QMacVisual.exe` 即可）
+
+默认优先使用本机已有环境：
+
+```text
+F:/Qt/6.10.3/msvc2022_64
+D:/VS22Project/Vision/QSoftExe/Release    (opencv_world460.dll、MVCAMSDK_X64.dll、运行数据目录)
+D:/VS22Project/Vision/QSoftExe/Debug      (opencv_world460d.dll)
+```
+
+如本机路径不同，可在配置时覆盖以下缓存变量：
+
+```bat
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release ^
+  -DQT610_ROOT=F:/Qt/6.10.3/msvc2022_64 ^
+  -DQMACVISUAL_VISION_ROOT=D:/VS22Project/Vision
+```
+
+其他可覆盖项：`QMACVISUAL_RUNTIME_RELEASE_DIR`、`QMACVISUAL_RUNTIME_DEBUG_DIR`、`QMACVISUAL_OPENCV_DLL_RELEASE`、`QMACVISUAL_OPENCV_DLL_DEBUG`、`QMACVISUAL_MVCAM_DLL_RELEASE`、`QMACVISUAL_RUNTIME_DATA_DIR`。
+
+可选开关：
+
+- `-DQMACVISUAL_DEPLOY_RUNTIME=OFF`：关闭自动部署
+- `-DQMACVISUAL_DEPLOY_TEST_IMAGES=OFF`：不复制较大的 `TestImg` 示例数据目录
 
 ## 项目结构
 

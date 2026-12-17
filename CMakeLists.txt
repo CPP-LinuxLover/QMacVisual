@@ -42,6 +42,46 @@ set(QMACVISUAL_OUTPUT_DIR "${CMAKE_BINARY_DIR}/bin")
 set(QMACVISUAL_OPENCV_LIB_DEBUG "${QMACVISUAL_SOURCE_ROOT}/QMainPro/QMacVisual/lib/debug/opencv_world460d.lib")
 set(QMACVISUAL_OPENCV_LIB_RELEASE "${QMACVISUAL_SOURCE_ROOT}/QMainPro/QMacVisual/lib/release/opencv_world460.lib")
 
+# ---------------------------------------------------------------------------
+# Runtime deployment: use the local Qt 6.10.3 and the existing local runtime
+# assets (OpenCV/MindVision DLLs and Parameters/Database/TestImg data).
+# Override any of these cache variables if the assets are located elsewhere.
+# ---------------------------------------------------------------------------
+set(QMACVISUAL_VISION_ROOT "D:/VS22Project/Vision" CACHE PATH "Original local QMacVisual VS workspace (source of existing runtime assets)")
+set(QMACVISUAL_RUNTIME_RELEASE_DIR "${QMACVISUAL_VISION_ROOT}/QSoftExe/Release" CACHE PATH "Existing Release runtime directory (DLLs + data)")
+set(QMACVISUAL_RUNTIME_DEBUG_DIR "${QMACVISUAL_VISION_ROOT}/QSoftExe/Debug" CACHE PATH "Existing Debug runtime directory (debug DLLs)")
+set(QMACVISUAL_OPENCV_DLL_RELEASE "${QMACVISUAL_RUNTIME_RELEASE_DIR}/opencv_world460.dll" CACHE FILEPATH "OpenCV release runtime DLL")
+set(QMACVISUAL_OPENCV_DLL_DEBUG "${QMACVISUAL_RUNTIME_DEBUG_DIR}/opencv_world460d.dll" CACHE FILEPATH "OpenCV debug runtime DLL")
+set(QMACVISUAL_MVCAM_DLL_RELEASE "${QMACVISUAL_RUNTIME_RELEASE_DIR}/MVCAMSDK_X64.dll" CACHE FILEPATH "MindVision release runtime DLL")
+set(QMACVISUAL_MVCAM_DLL_DEBUG "${QMACVISUAL_RUNTIME_DEBUG_DIR}/MVCAMSDK_X64.dll" CACHE FILEPATH "MindVision debug runtime DLL")
+set(QMACVISUAL_RUNTIME_DATA_DIR "${QMACVISUAL_RUNTIME_RELEASE_DIR}" CACHE PATH "Directory containing Camera/Database/Image/Log/Parameters/TestImg")
+
+option(QMACVISUAL_DEPLOY_RUNTIME "Automatically deploy Qt/OpenCV/MindVision runtime and data after building QMacVisual" ON)
+option(QMACVISUAL_DEPLOY_TEST_IMAGES "Also deploy the large TestImg sample data folder" ON)
+
+if(QMACVISUAL_DEPLOY_RUNTIME)
+    find_program(QMACVISUAL_WINDEPLOYQT
+        NAMES windeployqt windeployqt6
+        HINTS "${QT610_ROOT}/bin"
+        NO_DEFAULT_PATH
+    )
+    if(NOT QMACVISUAL_WINDEPLOYQT)
+        message(FATAL_ERROR "windeployqt not found under '${QT610_ROOT}/bin'. Set -DQMACVISUAL_WINDEPLOYQT=<path>.")
+    endif()
+    foreach(_runtime_file IN ITEMS
+            "${QMACVISUAL_OPENCV_DLL_RELEASE}"
+            "${QMACVISUAL_OPENCV_DLL_DEBUG}"
+            "${QMACVISUAL_MVCAM_DLL_RELEASE}")
+        if(NOT EXISTS "${_runtime_file}")
+            message(WARNING "Runtime asset not found: ${_runtime_file}")
+        endif()
+    endforeach()
+    if(NOT EXISTS "${QMACVISUAL_MVCAM_DLL_DEBUG}")
+        set(QMACVISUAL_MVCAM_DLL_DEBUG "${QMACVISUAL_MVCAM_DLL_RELEASE}")
+    endif()
+    message(STATUS "QMacVisual runtime assets: Release dir='${QMACVISUAL_RUNTIME_RELEASE_DIR}', Debug dir='${QMACVISUAL_RUNTIME_DEBUG_DIR}'")
+endif()
+
 include("${CMAKE_SOURCE_DIR}/cmake/QMacVisualPlugin.cmake")
 
 # ScriptEdit uses the Qt Script module (QScriptEngine), which was removed in Qt 6.

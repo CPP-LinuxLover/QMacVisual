@@ -139,4 +139,26 @@ foreach(_cfg Debug Release RelWithDebInfo MinSizeRel)
 endforeach()
 set_target_properties(QMacVisual PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${_out_dir}"
+    VS_DEBUGGER_WORKING_DIRECTORY "${_out_dir}"
 )
+
+# Automatically deploy Qt runtime, OpenCV/MindVision DLLs and runtime data so
+# that build/bin/QMacVisual.exe is directly runnable after building.
+if(QMACVISUAL_DEPLOY_RUNTIME)
+    add_custom_command(TARGET QMacVisual POST_BUILD
+        COMMAND "${CMAKE_COMMAND}"
+            "-DTARGET_FILE=$<TARGET_FILE:QMacVisual>"
+            "-DTARGET_DIR=$<TARGET_FILE_DIR:QMacVisual>"
+            "-DCONFIG=$<CONFIG>"
+            "-DWINDEPLOYQT=${QMACVISUAL_WINDEPLOYQT}"
+            "-DOPENCV_DLL_RELEASE=${QMACVISUAL_OPENCV_DLL_RELEASE}"
+            "-DOPENCV_DLL_DEBUG=${QMACVISUAL_OPENCV_DLL_DEBUG}"
+            "-DMVCAM_DLL_RELEASE=${QMACVISUAL_MVCAM_DLL_RELEASE}"
+            "-DMVCAM_DLL_DEBUG=${QMACVISUAL_MVCAM_DLL_DEBUG}"
+            "-DRUNTIME_DATA_DIR=${QMACVISUAL_RUNTIME_DATA_DIR}"
+            "-DDEPLOY_TEST_IMAGES=${QMACVISUAL_DEPLOY_TEST_IMAGES}"
+            -P "${QMACVISUAL_SOURCE_ROOT}/cmake/QMacVisualDeploy.cmake"
+        COMMENT "Deploying QMacVisual runtime (Qt/OpenCV/MindVision/data)"
+        VERBATIM
+    )
+endif()
