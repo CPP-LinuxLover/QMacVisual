@@ -39,6 +39,10 @@ function(qmv_add_plugin TARGET)
         LIBRARY_OUTPUT_DIRECTORY "${QMACVISUAL_OUTPUT_ROOT}/$<CONFIG>/${ARG_OUTPUT_SUBDIR}"
         ARCHIVE_OUTPUT_DIRECTORY "${QMACVISUAL_OUTPUT_ROOT}/$<CONFIG>/lib"
     )
+    if(UNIX AND NOT APPLE)
+        # Match the loader in frmProItemTab.cpp: ./Plugins/<Target>.so
+        set_target_properties(${TARGET} PROPERTIES PREFIX "")
+    endif()
 
     set_property(GLOBAL APPEND PROPERTY QMACVISUAL_RUNTIME_TARGETS ${TARGET})
 endfunction()

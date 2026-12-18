@@ -2,7 +2,7 @@
 
 #include <QDialog>
 #include "ui_frmBarcodeIdentify.h"
-#include <opencv2\opencv.hpp>
+#include <opencv2/opencv.hpp>
 #include <opencv2/objdetect/barcode.hpp>
 #include "mytitlebar.h"
 #include "QGraphicsViews.h"
@@ -57,11 +57,7 @@ private:
 	int tool_index = 0;
 	bool view_rect = false;
 	cv::Ptr<cv::barcode::BarcodeDetector> detector = nullptr;
-#if CV_VERSION_MAJOR >= 5
 	std::vector<std::string> decoded_format = std::vector<std::string>(100);
-#else
-	std::vector<cv::barcode::BarcodeType> decoded_format = std::vector<cv::barcode::BarcodeType>(100);
-#endif
 	vector<cv::Point> vPoints = vector<cv::Point>(1000);;
 	vector<string> strDecoded = vector<string>(100);
 	vector<QString> Code = vector<QString>(100);

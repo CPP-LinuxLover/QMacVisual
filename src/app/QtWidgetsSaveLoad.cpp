@@ -1570,7 +1570,7 @@ void  QtWidgetsSaveLoad::saveToFile(QList<QWidget*> parent)
 	saveParamToFileOne();
 	saveParamToFileTwo();
 	//把QList<WidgetInfo>序列化到文件中
-	QString allpath = workPath + "\\" + filename;
+	QString allpath = workPath + "/" + filename;
 	QFile file(allpath);
 	if (file.exists())
 	{
@@ -1607,7 +1607,7 @@ void  QtWidgetsSaveLoad::loadFromFile(QList<QWidget*> parent)
 void  QtWidgetsSaveLoad::loadFromFileFirst()
 {
 	//反序列化读取文件中信息到QList<WidgetInfo>
-	QString allpath = workPath + "\\" + filename;
+	QString allpath = workPath + "/" + filename;
 	QFile file(allpath);
 	if (file.open(QIODevice::ReadOnly)) {
 		QDataStream stream(&file);

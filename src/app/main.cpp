@@ -1,11 +1,10 @@
 ﻿#include "frmRegister.h"
 #include "datavar.h"
 #include <QtWidgets/QApplication>
-#include <QSharedMemory>
+#include <QLockFile>
 #include <QFile>
 #include <QDir>
 #include <QTextStream>
-#include <QtCore5Compat/QTextCodec>
 
 
 
@@ -24,11 +23,10 @@ int main(int argc, char* argv[])
 	dataVar::path_DB = appDir + "Database/";
 
 	//程序只允许运行一次
-	//QTextCodec::setCodecForLocale(QTextCodec::codecForName("GB2312"));
-
-
-	QSharedMemory memory("QMacVisual");
-	if (!memory.create(1))
+	// QLockFile 支持崩溃后的过期锁回收；QSharedMemory 在 Linux 上异常退出后会残留共享内存段导致无法再次启动。
+	QLockFile lock(QDir::tempPath() + "/QMacVisual.lock");
+	lock.setStaleLockTime(0);
+	if (!lock.tryLock(100))
 	{
 		return 0;
 	}

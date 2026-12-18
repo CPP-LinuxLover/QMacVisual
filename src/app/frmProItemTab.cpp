@@ -12,6 +12,18 @@
 #include "gvariable.h"
 #include "frmLink.h"
 
+static QString qmvPluginPath(const char* pluginName)
+{
+#ifdef Q_OS_WIN
+    return QStringLiteral("./Plugins/%1.dll").arg(QString::fromLatin1(pluginName));
+#elif defined(Q_OS_MACOS)
+    return QStringLiteral("./Plugins/lib%1.dylib").arg(QString::fromLatin1(pluginName));
+#else
+    return QStringLiteral("./Plugins/%1.so").arg(QString::fromLatin1(pluginName));
+#endif
+}
+
+
 frmProItemTab::frmProItemTab(QWidget* parent)
 	: QWidget(parent)
 {
@@ -1485,7 +1497,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 图像处理
 	case IMAGE_SOURCE: {
 		//获取图像
-		QLibrary mylib("./Plugins/A_ImageSource.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("A_ImageSource"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getImageSourceState = (GetImageSource)mylib.resolve("ShowFormState");
@@ -1502,7 +1514,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case CREATE_ROI: {
 		//创建ROI
-		QLibrary mylib("./Plugins/CreateRoi.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("CreateRoi"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getCreateRoiState = (GetCreateRoi)mylib.resolve("ShowFormState");
@@ -1519,7 +1531,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case CROP_IMAGE: {
 		//裁切图像
-		QLibrary mylib("./Plugins/CropImage.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("CropImage"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getCropImageState = (GetCropImage)mylib.resolve("ShowFormState");
@@ -1536,7 +1548,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case IMAGE_FLIP: {
 		//图像翻转
-		QLibrary mylib("./Plugins/ImageFlip.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ImageFlip"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getImageFlipState = (GetImageFlip)mylib.resolve("ShowFormState");
@@ -1553,7 +1565,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case IMAGE_MORPHOLOGY: {
 		//预处理
-		QLibrary mylib("./Plugins/ImageMorphology.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ImageMorphology"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getImageMorphologyState = (GetImageMorphology)mylib.resolve("ShowFormState");
@@ -1570,7 +1582,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case IMAGE_REPAIR: {
 		//图像修复
-		QLibrary mylib("./Plugins/ImageRepair.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ImageRepair"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getImageRepairState = (GetImageRepair)mylib.resolve("ShowFormState");
@@ -1587,7 +1599,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case IMAGE_ROTATE: {
 		//图像旋转
-		QLibrary mylib("./Plugins/ImageRotate.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ImageRotate"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getImageRotateState = (GetImageRotate)mylib.resolve("ShowFormState");
@@ -1604,7 +1616,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case IMAGE_SPLICE: {
 		//图像拼接
-		QLibrary mylib("./Plugins/ImageSplice.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ImageSplice"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getImageSpliceState = (GetImageSplice)mylib.resolve("ShowFormState");
@@ -1621,7 +1633,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case IMAGE_VIEW: {
 		//图像显示
-		QLibrary mylib("./Plugins/ImageView.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ImageView"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getImageViewState = (GetImageView)mylib.resolve("ShowFormState");
@@ -1638,7 +1650,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case PERSPECTIVE_TRANSFORM: {
 		//透视变换
-		QLibrary mylib("./Plugins/PerspectiveTransform.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("PerspectiveTransform"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getPerspectiveTransformState = (GetPerspectiveTransform)mylib.resolve("ShowFormState");
@@ -1655,7 +1667,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case SKELETON: {
 		//图像细化
-		QLibrary mylib("./Plugins/Skeleton.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("Skeleton"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getSkeletonState = (GetSkeleton)mylib.resolve("ShowFormState");
@@ -1672,7 +1684,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case EXPORT_IMAGE: {
 		//导出图像
-		QLibrary mylib("./Plugins/Z_ExportImage.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("Z_ExportImage"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getExportImageState = (GetExportImage)mylib.resolve("ShowFormState");
@@ -1692,7 +1704,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 检测识别
 	case BARCODE_IDENTIFY: {
 		//条形码识别
-		QLibrary mylib("./Plugins/BarcodeIdentify.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("BarcodeIdentify"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getBarcodeIdentifyState = (GetBarcodeIdentify)mylib.resolve("ShowFormState");
@@ -1709,7 +1721,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case BLOB_DETECTOR: {
 		//斑点分析
-		QLibrary mylib("./Plugins/BlobDetector.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("BlobDetector"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getBlobDetectorState = (GetBlobDetector)mylib.resolve("ShowFormState");
@@ -1726,7 +1738,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case BRIGHTNESS: {
 		//亮度检测
-		QLibrary mylib("./Plugins/Brightness.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("Brightness"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getBrightnessState = (GetBrightness)mylib.resolve("ShowFormState");
@@ -1743,7 +1755,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case COLOR_IDENTIFY: {
 		//颜色识别
-		QLibrary mylib("./Plugins/ColorIdentify.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ColorIdentify"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getColorIdentifyState = (GetColorIdentify)mylib.resolve("ShowFormState");
@@ -1760,7 +1772,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case IMAGE_CLARITY: {
 		//图像清晰度
-		QLibrary mylib("./Plugins/ImageClarity.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ImageClarity"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			Funs open = (Funs)mylib.resolve("showDialog");
@@ -1774,7 +1786,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case OCR_IDENTIFY: {
 		//字符识别
-		QLibrary mylib("./Plugins/OCRIdentify.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("OCRIdentify"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			Funs open = (Funs)mylib.resolve("showDialog");
@@ -1788,7 +1800,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case QRCODE_IDENTIFY: {
 		//二维码识别
-		QLibrary mylib("./Plugins/QRcodeIdentify.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("QRcodeIdentify"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getQRcodeIdentifyState = (GetQRcodeIdentify)mylib.resolve("ShowFormState");
@@ -1805,7 +1817,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case SELECT_SHAPE: {
 		//轮廓特征选择
-		QLibrary mylib("./Plugins/SelectShape.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("SelectShape"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getSelectShape = (GetSelectShape)mylib.resolve("ShowFormState");
@@ -1822,7 +1834,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case CLASSIFIER: {
 		//分类器
-		QLibrary mylib("./Plugins/Z_Classifier.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("Z_Classifier"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getClassifierState = (GetClassifier)mylib.resolve("ShowFormState");
@@ -1842,7 +1854,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 标定工具
 	case DISTORTION_CALIBRATION: {
 		//畸变标定
-		QLibrary mylib("./Plugins/DistortionCalibration.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("DistortionCalibration"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			Funs open = (Funs)mylib.resolve("showDialog");
@@ -1856,7 +1868,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case ERT_CALIBRATION: {
 		//N点标定
-		QLibrary mylib("./Plugins/ERTCalibration.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ERTCalibration"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getERTCalibrationState = (GetERTCalibration)mylib.resolve("ShowFormState");
@@ -1873,7 +1885,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case MEASURE_CALIBRATION: {
 		//测量标定
-		QLibrary mylib("./Plugins/MeasureCalibration.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("MeasureCalibration"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getMeasureCalibrationState = (GetMeasureCalibration)mylib.resolve("ShowFormState");
@@ -1893,7 +1905,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 对位工具
 	case CAMSHIFT_TRACK: {
 		//目标跟踪
-		QLibrary mylib("./Plugins/CamShiftTrack.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("CamShiftTrack"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getCamShiftTrackState = (GetCamShiftTrack)mylib.resolve("ShowFormState");
@@ -1910,7 +1922,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case LINEAR_CALCULATION: {
 		//线性计算
-		QLibrary mylib("./Plugins/LinearCalculation.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("LinearCalculation"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getLinearCalculationState = (GetLinearCalculation)mylib.resolve("ShowFormState");
@@ -1927,7 +1939,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case TEMPLATE_MATCH: {
 		//灰度匹配
-		QLibrary mylib("./Plugins/TemplateMatch.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("TemplateMatch"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getTemplateMatchState = (GetTemplateMatch)mylib.resolve("ShowFormState");
@@ -1944,7 +1956,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case SHAPE_MATCH: {
 		//形状匹配
-		QLibrary mylib("./Plugins/ShapeMatch.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ShapeMatch"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getShapeMatchState = (GetShapeMatch)mylib.resolve("ShowFormState");
@@ -1964,7 +1976,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 几何工具
 	case FIND_CIRCLE: {
 		//寻找圆
-		QLibrary mylib("./Plugins/FindCircle.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("FindCircle"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getFindCircleState = (GetFindCircle)mylib.resolve("ShowFormState");
@@ -1981,7 +1993,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case FIND_LINE: {
 		//寻找直线
-		QLibrary mylib("./Plugins/FindLine.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("FindLine"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getFindLineState = (GetFindLine)mylib.resolve("ShowFormState");
@@ -1998,7 +2010,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case FIT_CIRCLE: {
 		//拟合圆
-		QLibrary mylib("./Plugins/FitCircle.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("FitCircle"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getFitCircleState = (GetFitCircle)mylib.resolve("ShowFormState");
@@ -2015,7 +2027,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case FIT_ELLIPSE: {
 		//拟合椭圆
-		QLibrary mylib("./Plugins/FitEllipse.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("FitEllipse"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getFitEllipseState = (GetFitEllipse)mylib.resolve("ShowFormState");
@@ -2032,7 +2044,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case FIT_LINE: {
 		//拟合直线
-		QLibrary mylib("./Plugins/FitLine.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("FitLine"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getFitLineState = (GetFitLine)mylib.resolve("ShowFormState");
@@ -2049,7 +2061,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case GET_CONTOUR_POINTS: {
 		//获取边界点
-		QLibrary mylib("./Plugins/GetContourPoints.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("GetContourPoints"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getContourPointsState = (GetContourPoints)mylib.resolve("ShowFormState");
@@ -2069,7 +2081,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 几何测量
 	case LINE_CIRCLE: {
 		//线圆交点
-		QLibrary mylib("./Plugins/LineCircle.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("LineCircle"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getLineCircleState = (GetLineCircle)mylib.resolve("ShowFormState");
@@ -2086,7 +2098,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case LINE_LINE_I: {
 		//线线交点
-		QLibrary mylib("./Plugins/LineLineI.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("LineLineI"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getLineLineIState = (GetLineLineI)mylib.resolve("ShowFormState");
@@ -2103,7 +2115,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case POINT_LINE: {
 		//点+线
-		QLibrary mylib("./Plugins/PointLine.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("PointLine"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getPointLineState = (GetPointLine)mylib.resolve("ShowFormState");
@@ -2120,7 +2132,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case POINT_POINT: {
 		//点+点
-		QLibrary mylib("./Plugins/PointPoint.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("PointPoint"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getPointPointState = (GetPointPoint)mylib.resolve("ShowFormState");
@@ -2137,7 +2149,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case ROUNDED_CORNERS: {
 		//查找圆缺角
-		QLibrary mylib("./Plugins/RoundedCorners.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("RoundedCorners"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getRoundedCornersState = (GetRoundedCorners)mylib.resolve("ShowFormState");
@@ -2154,7 +2166,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case EDGE_WIDTH: {
 		//边缘宽度测量
-		QLibrary mylib("./Plugins/Z_EdgeWidthMeasure.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("Z_EdgeWidthMeasure"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getEdgeWidthMeasureState = (GetEdgeWidthMeasure)mylib.resolve("ShowFormState");
@@ -2174,7 +2186,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 三维检测
 	case FLATNESS: {
 		//拟合面度
-		QLibrary mylib("./Plugins/Flatness.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("Flatness"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getFlatnessState = (GetFlatness)mylib.resolve("ShowFormState");
@@ -2194,7 +2206,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 逻辑工具
 	case EXTENSION_LIBRARY: {
 		//扩展库
-		QLibrary mylib("./Plugins/ExtensionLibrary.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ExtensionLibrary"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getExtensionLibraryState = (GetExtensionLibrary)mylib.resolve("ShowFormState");
@@ -2211,7 +2223,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case LOGIC_GOTO: {
 		//跳转语句
-		QLibrary mylib("./Plugins/LogicGoto.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("LogicGoto"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getLogicGotoState = (GetLogicGoto)mylib.resolve("ShowFormState");
@@ -2228,7 +2240,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case LOGIC_JUDGE: {
 		//判断语句
-		QLibrary mylib("./Plugins/LogicJudge.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("LogicJudge"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getLogicJudgeState = (GetLogicJudge)mylib.resolve("ShowFormState");
@@ -2245,7 +2257,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case LOGIC_JUDGE_END: {
 		//结束语句
-		QLibrary mylib("./Plugins/LogicJudgeEnd.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("LogicJudgeEnd"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getLogicJudgeEndState = (GetLogicJudgeEnd)mylib.resolve("ShowFormState");
@@ -2262,7 +2274,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case SCRIPT_EDIT: {
 		//脚本编辑
-		QLibrary mylib("./Plugins/ScriptEdit.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ScriptEdit"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			Funs open = (Funs)mylib.resolve("showDialog");
@@ -2279,7 +2291,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 通讯工具
 	case GENERAL_IO: {
 		//通用I/O
-		QLibrary mylib("./Plugins/GeneralIo.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("GeneralIo"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			Funs open = (Funs)mylib.resolve("showDialog");
@@ -2293,7 +2305,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case PLC_COMMUNICATE: {
 		//PLC通信
-		QLibrary mylib("./Plugins/PlcCommunicate.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("PlcCommunicate"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getPlcCommunicate = (GetPlcCommunicate)mylib.resolve("ShowFormState");
@@ -2310,7 +2322,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case SERIAL_PORT: {
 		//串口通信
-		QLibrary mylib("./Plugins/SerialPort.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("SerialPort"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getSerialPort = (GetSerialPort)mylib.resolve("ShowFormState");
@@ -2327,7 +2339,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case SOCKET_TCP_SERVER: {
 		//TCP/IP服务器
-		QLibrary mylib("./Plugins/SocketTcpServer.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("SocketTcpServer"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getSocketTcpServer = (GetSocketTcpServer)mylib.resolve("ShowFormState");
@@ -2344,7 +2356,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case SOCKET_TCP_CLIENT: {
 		//TCP/IP客户端
-		QLibrary mylib("./Plugins/SocketTcpClient.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("SocketTcpClient"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getSocketTcpClient = (GetSocketTcpClient)mylib.resolve("ShowFormState");
@@ -2364,7 +2376,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 #pragma region 系统工具
 	case DELAY_TOOL: {
 		//延时
-		QLibrary mylib("./Plugins/DelayTool.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("DelayTool"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			Funs open = (Funs)mylib.resolve("showDialog");
@@ -2378,7 +2390,7 @@ Toolnterface* frmProItemTab::GetNewToolDlg(const int mode, const QString sToolNa
 	}break;
 	case EXPORT_CSV: {
 		//导出CSV
-		QLibrary mylib("./Plugins/ExportCsv.dll");   //声明所用到的dll文件
+		QLibrary mylib(qmvPluginPath("ExportCsv"));   //声明所用到的dll文件
 		if (mylib.load())    //判断是否正确加载
 		{
 			getExportCsv = (GetExportCsv)mylib.resolve("ShowFormState");

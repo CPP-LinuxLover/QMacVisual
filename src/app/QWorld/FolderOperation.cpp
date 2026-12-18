@@ -1,6 +1,5 @@
 ﻿#include "QWorld.h"
 #include "QDateTime"
-#include < QtTypes >
 #pragma region 文件夹操作
 #pragma region 删除N天前的文件
 //删除N天前的文件

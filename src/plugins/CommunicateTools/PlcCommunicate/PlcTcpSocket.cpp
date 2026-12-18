@@ -1,4 +1,7 @@
 ﻿#include "PlcTcpSocket.h"
+#include <cstdarg>
+#include <cstring>
+#include <cstdlib>
 
 #pragma region MitTcpSocket
 #pragma region ASCII
@@ -527,6 +530,7 @@ MitTcpSocket_Binary::MitTcpSocket_Binary(void)
 {
 	m_connected = false;
 	m_socket = 0;
+#ifdef Q_OS_WIN
 	WSAData data;
 	WORD ver = MAKEWORD(2, 2);
 	int wsResult = WSAStartup(ver, &data);
@@ -535,7 +539,8 @@ MitTcpSocket_Binary::MitTcpSocket_Binary(void)
 		printf("can`t start winsock %d", wsResult);
 		return;
 	}
-	m_socket = socket(AF_INET, SOCK_STREAM, 0);
+#endif
+	m_socket = static_cast<qmv_socket_t>(::socket(AF_INET, SOCK_STREAM, 0));
 	if (m_socket == INVALID_SOCKET)
 	{
 		m_socket = 0;
@@ -547,8 +552,15 @@ MitTcpSocket_Binary::MitTcpSocket_Binary(void)
 
 
 MitTcpSocket_Binary::~MitTcpSocket_Binary(void)
-{	
+{
+#ifdef Q_OS_WIN
 	WSACleanup();
+#endif
+	if (m_socket > 0)
+	{
+		closesocket(m_socket);
+		m_socket = 0;
+	}
 	m_connected = false;
 }
 
@@ -563,6 +575,7 @@ bool MitTcpSocket_Binary::Connect_Binary(QString key, std::string ip /* = "192.1
 		if (!m_connected)
 		{
 			SOCKADDR_IN hint;
+			memset(&hint, 0, sizeof(hint));
 			hint.sin_family = AF_INET;
 			hint.sin_addr.s_addr = inet_addr(ip.c_str());
 			hint.sin_port = htons(port);
@@ -600,13 +613,26 @@ std::string& MitTcpSocket_Binary::std_string_format(std::string& _str, const cha
 	try
 	{
 		std::string tmp;
-		va_list marker = NULL;
+		va_list marker;
 		va_start(marker, _Format);
+#ifdef Q_OS_WIN
 		size_t num_of_chars = _vscprintf(_Format, marker);
 		if (num_of_chars > tmp.capacity()) {
 			tmp.resize(num_of_chars + 1);
 		}
 		vsprintf_s((char *)tmp.data(), tmp.capacity(), _Format, marker);
+#else
+		va_list copy;
+		va_copy(copy, marker);
+		int num_of_chars = vsnprintf(nullptr, 0, _Format, copy);
+		va_end(copy);
+		if (num_of_chars < 0) {
+			va_end(marker);
+			return _str;
+		}
+		tmp.resize(static_cast<size_t>(num_of_chars) + 1);
+		vsnprintf(tmp.data(), tmp.capacity(), _Format, marker);
+#endif
 		va_end(marker);
 		_str = tmp.c_str();
 		return _str;
@@ -621,7 +647,7 @@ std::string MitTcpSocket_Binary::Int16ToHexConvert(short va)
 {
 	try
 	{
-		UINT16 num = (UINT16)va;
+		uint16_t num = (uint16_t)va;
 		std::string temp;
 		std_string_format(temp, "%02X", num);
 		std::string xx = temp.substr(2, 2) + temp.substr(0, 2);
@@ -633,7 +659,7 @@ std::string MitTcpSocket_Binary::Int16ToHexConvert(short va)
 	}	
 }
 
-std::string MitTcpSocket_Binary::Int32ToHexConvert(INT32 va)
+std::string MitTcpSocket_Binary::Int32ToHexConvert(int32_t va)
 {
 	try
 	{
@@ -648,7 +674,7 @@ std::string MitTcpSocket_Binary::Int32ToHexConvert(INT32 va)
 	}	
 }
 
-std::string MitTcpSocket_Binary::Int48ToHexConvert(INT64 va)
+std::string MitTcpSocket_Binary::Int48ToHexConvert(int64_t va)
 {
 	try
 	{
@@ -663,7 +689,7 @@ std::string MitTcpSocket_Binary::Int48ToHexConvert(INT64 va)
 	}	
 }
 
-std::string MitTcpSocket_Binary::Int64ToHexConvert(INT64 va)
+std::string MitTcpSocket_Binary::Int64ToHexConvert(int64_t va)
 {
 	try
 	{
@@ -678,7 +704,7 @@ std::string MitTcpSocket_Binary::Int64ToHexConvert(INT64 va)
 	}	
 }
 
-std::string MitTcpSocket_Binary::Int32ToHexConvert2(INT32 va)
+std::string MitTcpSocket_Binary::Int32ToHexConvert2(int32_t va)
 {
 	try
 	{
@@ -703,7 +729,7 @@ bool MitTcpSocket_Binary::SendMessg(std::string msg)
 		if (!m_connected) return false;
 		mutex.lock();
 		int count = msg.length() / 2;
-		byte datas[MAX_BUFF] = { 0 };
+		unsigned char datas[MAX_BUFF] = { 0 };
 		for (int i = 0; i < count; i++)
 		{
 			long num = strtol(msg.substr(i * 2, 2).data(), NULL, 16);
@@ -731,7 +757,7 @@ std::string MitTcpSocket_Binary::ReceiveMsg()
 		if (m_socket == 0) return "";
 		if (!m_connected) return "";
 		std::string re = "";
-		byte buffer[MAX_BUFF] = { 0 };
+		unsigned char buffer[MAX_BUFF] = { 0 };
 		int retLen = recv(m_socket, (char*)buffer, MAX_BUFF, 0);
 		if (retLen > 0)
 		{
@@ -796,7 +822,7 @@ bool MitTcpSocket_Binary::Write1D_Binary(QString key, std::string device, short 
 	}	
 }
 
-bool MitTcpSocket_Binary::Write2D_Binary(QString key, std::string device, INT32 value)
+bool MitTcpSocket_Binary::Write2D_Binary(QString key, std::string device, int32_t value)
 {
 	if (key != "59226f4700f1cc8a5de755d501af308d2d2")
 	{

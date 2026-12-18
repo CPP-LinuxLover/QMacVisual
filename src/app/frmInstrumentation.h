@@ -1,7 +1,7 @@
 ﻿//仪器仪表通讯设置页面
 #pragma once
 
-#include <QtWidgets\QDialog>
+#include <QtWidgets/QDialog>
 #include "ui_frmInstrumentation.h"
 #include "gvariable.h"
 #include "mytitlebar.h"

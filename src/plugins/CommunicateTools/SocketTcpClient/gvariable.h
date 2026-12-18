@@ -5,7 +5,7 @@
 #include <QPointF>
 #include <QTcpSocket>
 #include <QTcpServer>
-#include <opencv2\opencv.hpp>
+#include <opencv2/opencv.hpp>
 
 class QToolBase;
 

@@ -158,7 +158,7 @@ public:
 	};
 
 	void SetIndex(int num);
-	virtual bool UpDate(int index) = NULL;
+	virtual bool UpDate(int index) = 0;
 	static void SetScale(double value);
 	QList<ControlItem* > ControlList;
 	qreal* scale;

@@ -50,4 +50,7 @@ if(MSVC)
     # NOMINMAX avoids conflicts between Windows min/max macros and OpenCV 5 templates.
     add_compile_options("/FIopencv2/geometry.hpp")
     add_compile_definitions(NOMINMAX)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    # MSVC-only #pragma region/#pragma execution_character_set are harmless here.
+    add_compile_options(-Wno-unknown-pragmas)
 endif()

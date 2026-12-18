@@ -1,14 +1,38 @@
 ﻿#pragma once
-#pragma comment(lib, "ws2_32.lib")
 #include <QtWidgets/QWidget>
 #include <sstream>
-#include <winsock2.h>
 #include <QMutex>
 #include <QString>
 #include <QtNetwork>
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <vector>
+#include <cstdint>
+#ifdef Q_OS_WIN
+#include <winsock2.h>
+using qmv_socket_t = SOCKET;
+#else
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <arpa/inet.h>
+#include <unistd.h>
+#include <cerrno>
+using qmv_socket_t = int;
+#ifndef SOCKADDR_IN
+#define SOCKADDR_IN sockaddr_in
+#endif
+#ifndef SOCKADDR
+#define SOCKADDR sockaddr
+#endif
+#ifndef INVALID_SOCKET
+#define INVALID_SOCKET (-1)
+#endif
+#ifndef SOCKET_ERROR
+#define SOCKET_ERROR (-1)
+#endif
+inline int closesocket(qmv_socket_t s) { return ::close(s); }
+inline int WSAGetLastError() { return errno; }
+#endif
 //using namespace std;
 
 #pragma region MitTcpSocket
@@ -62,7 +86,7 @@ public:
 	bool Connect_Binary(QString key, std::string ip = "192.168.3.39", int port = 8192);
 	void Disconnect_Binary(QString key);
 	bool Write1D_Binary(QString key, std::string device, short value);
-	bool Write2D_Binary(QString key, std::string device, INT32 value);
+	bool Write2D_Binary(QString key, std::string device, int32_t value);
 	short Read1D_Binary(QString key, std::string device);
 	int Read2D_Binary(QString key, std::string device);
 	bool ReadM_Binary(QString key, std::string device);
@@ -70,16 +94,16 @@ public:
 
 private:
 	std::string Int16ToHexConvert(short value);
-	std::string Int32ToHexConvert(INT32 value);
-	std::string Int48ToHexConvert(INT64 value);
-	std::string Int64ToHexConvert(INT64 value);
-	std::string Int32ToHexConvert2(INT32 value);
+	std::string Int32ToHexConvert(int32_t value);
+	std::string Int48ToHexConvert(int64_t value);
+	std::string Int64ToHexConvert(int64_t value);
+	std::string Int32ToHexConvert2(int32_t value);
 	bool SendMessg(std::string msg);
 	std::string ReceiveMsg();
 	std::string& std_string_format(std::string& _str, const char * _Fromat, ...);
 
 private:
-	SOCKET m_socket;
+	qmv_socket_t m_socket;
 	bool m_connected;
 	QMutex mutex;
 };

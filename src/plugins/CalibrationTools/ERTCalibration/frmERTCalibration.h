@@ -2,7 +2,7 @@
 
 #include <QDialog>
 #include "ui_frmERTCalibration.h"
-#include <opencv2\opencv.hpp>
+#include <opencv2/opencv.hpp>
 #include "mytitlebar.h"
 #include <QButtonGroup>
 #include "QGraphicsViews.h"

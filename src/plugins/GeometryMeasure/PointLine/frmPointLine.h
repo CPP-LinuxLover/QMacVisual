@@ -2,7 +2,7 @@
 
 #include <QDialog>
 #include "ui_frmPointLine.h"
-#include <opencv2\opencv.hpp>
+#include <opencv2/opencv.hpp>
 #include "mytitlebar.h"
 #include <QButtonGroup>
 #include "QGraphicsViews.h"

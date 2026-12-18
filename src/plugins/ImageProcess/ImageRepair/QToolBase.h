@@ -5,7 +5,7 @@
 #include "Toolnterface.h"
 #include <vector>
 #include <QMap>
-#include <opencv2\opencv.hpp>
+#include <opencv2/opencv.hpp>
 using namespace std;
 
 class Toolnterface;  //头文件相互调用前置声明

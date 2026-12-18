@@ -1,4 +1,6 @@
 ﻿#include "frmPlcCommunicate.h"
+#include <cstdarg>
+#include <cstdio>
 #include <QMessageBox>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #include <QScreen>
@@ -1128,13 +1130,26 @@ void frmPlcCommunicate::AsciiSWordToDWord(int int16Num_L, int int16Num_H, int& i
 std::string& frmPlcCommunicate::std_string_format(std::string& _str, const char* _Format, ...)
 {
 	std::string tmp;
-	va_list marker = NULL;
+	va_list marker;
 	va_start(marker, _Format);
+#ifdef Q_OS_WIN
 	size_t num_of_chars = _vscprintf(_Format, marker);
 	if (num_of_chars > tmp.capacity()) {
 		tmp.resize(num_of_chars + 1);
 	}
 	vsprintf_s((char*)tmp.data(), tmp.capacity(), _Format, marker);
+#else
+	va_list copy;
+	va_copy(copy, marker);
+	int num_of_chars = vsnprintf(nullptr, 0, _Format, copy);
+	va_end(copy);
+	if (num_of_chars < 0) {
+		va_end(marker);
+		return _str;
+	}
+	tmp.resize(static_cast<size_t>(num_of_chars) + 1);
+	vsnprintf(tmp.data(), tmp.capacity(), _Format, marker);
+#endif
 	va_end(marker);
 	_str = tmp.c_str();
 	return _str;

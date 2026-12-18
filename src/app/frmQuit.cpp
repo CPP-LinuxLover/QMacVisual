@@ -2,7 +2,6 @@
 #include "MindVisionApi.h"
 #include <QTimer>
 #include "datavar.h"
-#include <winsock2.h>
 
 frmQuit::frmQuit(QWidget* parent)
 	: QWidget(parent)
@@ -262,8 +261,10 @@ void frmQuit::timerEvent()
 	emit dataVar::fProItemTab->sig_Log("主程序关闭...");	
 	qApp->quit(); //退出系统，qApp是指向应用程序的全局指针
 	//关闭程序进程
+#ifdef Q_OS_WIN
 	HANDLE hself = GetCurrentProcess();
 	TerminateProcess(hself, 0);
+#endif
 }
 
 frmQuit::~frmQuit()

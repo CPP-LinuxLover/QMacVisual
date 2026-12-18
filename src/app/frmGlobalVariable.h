@@ -1,10 +1,10 @@
 ﻿#pragma once
 
-#include <QtWidgets\QDialog>
+#include <QtWidgets/QDialog>
 #include "ui_frmGlobalVariable.h"
 #include <QButtonGroup>
 #include "mytitlebar.h"
-#include <QtWidgets\QItemDelegate>
+#include <QtWidgets/QItemDelegate>
 
 class frmGlobalVariable : public QDialog
 {

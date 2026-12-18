@@ -6,8 +6,8 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QSerialPort>
-#include <opencv2\opencv.hpp>
-#include "winsock2.h"
+#include <opencv2/opencv.hpp>
+#include "MvWinCompat.h"
 #include "CameraDefine.h"
 #include "CameraStatus.h"
 

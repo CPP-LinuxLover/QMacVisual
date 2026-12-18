@@ -1,10 +1,10 @@
 ﻿#pragma once
 #pragma execution_character_set("utf-8")
 
-#include <QtWidgets\QListWidget>
+#include <QtWidgets/QListWidget>
 #include <QMouseEvent>
-#include <QtGui\QDragEnterEvent>
-#include <QtCore\QPoint>
+#include <QtGui/QDragEnterEvent>
+#include <QtCore/QPoint>
 #include <QLabel>
 #include <QMenu>
 #include <QListWidgetItem>

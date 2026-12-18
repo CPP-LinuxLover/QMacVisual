@@ -2,8 +2,8 @@
 
 #include <QDialog>
 #include "ui_frmQRcodeIdentify.h"
-#include <opencv2\opencv.hpp>
-#include <opencv2\wechat_qrcode.hpp>
+#include <opencv2/opencv.hpp>
+#include <opencv2/wechat_qrcode.hpp>
 #include "mytitlebar.h"
 #include "QGraphicsViews.h"
 #include "Toolnterface.h"

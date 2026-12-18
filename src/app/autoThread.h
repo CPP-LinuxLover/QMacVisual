@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include <QtCore\QObject>
+#include <QtCore/QObject>
 
 #pragma region 流程1线程
 class autoThread_B1 : public QObject

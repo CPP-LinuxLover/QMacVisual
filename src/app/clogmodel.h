@@ -1,7 +1,7 @@
 ﻿#pragma once
 #pragma execution_character_set("utf-8")
 
-#include <QtCore\QAbstractListModel>
+#include <QtCore/QAbstractListModel>
 
 class CLogModel : public QAbstractListModel
 {

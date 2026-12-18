@@ -175,11 +175,7 @@ int frmBarcodeIdentify::RunToolPro()
 			cv::resize(dstImage, gray, cv::Size((int)(dstImage.cols * n), (int)(dstImage.rows * n)));				
 			double mul_scale = ui.spinMulValue->value();
 			gray = gray.mul(gray, mul_scale);
-#if CV_VERSION_MAJOR >= 5
 			detector->detectAndDecodeWithType(gray, strDecoded, decoded_format, vPoints);
-#else
-			detector->detectAndDecode(gray, strDecoded, decoded_format, vPoints);
-#endif
 			if (strDecoded.size() != 0 && strDecoded[0] != "")
 			{
 				break;

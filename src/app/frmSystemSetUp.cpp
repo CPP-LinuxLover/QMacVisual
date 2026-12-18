@@ -4,6 +4,10 @@
 #include <QSettings>
 #include "datavar.h"
 #include <QPainterPath>
+#include <QFile>
+#include <QTextStream>
+#include <QStandardPaths>
+#include <QCoreApplication>
 //using namespace std;
 
 frmSystemSetUp::frmSystemSetUp(QWidget*parent)
@@ -46,11 +50,10 @@ void frmSystemSetUp::paintEvent(QPaintEvent* event)
 }
 
 //设置程序自启动appPath程序路径
+#ifdef Q_OS_WIN
 void frmSystemSetUp::SetProcessAutoRunSelf(const QString& appPath)
 {
-	//注册表路径需要使用双反斜杠，如果是32位系统，要使用QSettings::Registry32Format
 	QSettings settings("HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", QSettings::Registry64Format);
-	//以程序名称作为注册表中的键，根据键获取对应的值(程序路径)
 	QFileInfo fInfo(appPath);
 	QString name = fInfo.baseName();
 	QString path = settings.value(name).toString();
@@ -61,16 +64,40 @@ void frmSystemSetUp::SetProcessAutoRunSelf(const QString& appPath)
 	}
 }
 
-//移除程序自启动appPath程序路径
 void frmSystemSetUp::RemoveProcessAutoRunSelf(const QString& appPath)
 {
-	//注册表路径需要使用双反斜杠，如果是32位系统，要使用QSettings::Registry32Format
 	QSettings settings("HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run", QSettings::Registry64Format);
-	//以程序名称作为注册表中的键，根据键获取对应的值(程序路径)
 	QFileInfo fInfo(appPath);
 	QString name = fInfo.baseName();
 	settings.remove(name);
 }
+#else
+static QString qmvAutostartFile()
+{
+	QString dir = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation) + "/autostart";
+	QDir().mkpath(dir);
+	return dir + "/QMacVisual.desktop";
+}
+
+void frmSystemSetUp::SetProcessAutoRunSelf(const QString& appPath)
+{
+	QFile f(qmvAutostartFile());
+	if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text))
+		return;
+	QTextStream ts(&f);
+	ts << "[Desktop Entry]\n"
+	   << "Type=Application\n"
+	   << "Name=QMacVisual\n"
+	   << "Exec=\"" << appPath << "\"\n"
+	   << "Terminal=false\n"
+	   << "X-GNOME-Autostart-enabled=true\n";
+}
+
+void frmSystemSetUp::RemoveProcessAutoRunSelf(const QString&)
+{
+	QFile::remove(qmvAutostartFile());
+}
+#endif
 
 void frmSystemSetUp::slot_ProgramSelfStart(bool state)
 {

@@ -45,7 +45,6 @@ qt_add_executable(QMacVisual WIN32
         mainwidget.cpp
         mainwindow.cpp
         main.cpp
-        QMacVisual.rc
         datavar.h
         gvariable.h
         maininterface.h
@@ -125,7 +124,6 @@ target_link_libraries(QMacVisual PRIVATE
     Qt6::Sql
     Qt6::Xml
     Qt6::SerialPort
-    Qt6::Core5Compat
     ${OpenCV_LIBS}
     QMacVisualMindVision
 )
@@ -137,3 +135,7 @@ set_target_properties(QMacVisual PROPERTIES
 
 # Runtime deployment target (qmv_deploy_runtime) is declared in the top-level
 # CMakeLists.txt after all plugin targets, so deployment always runs last.
+
+if(WIN32)
+    target_sources(QMacVisual PRIVATE QMacVisual.rc)
+endif()

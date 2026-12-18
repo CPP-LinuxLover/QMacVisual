@@ -4,7 +4,7 @@
 #include "qlabel.h"
 #include "qlineedit.h"
 #include "qboxlayout.h"
-#include "QRegularExpression.h"
+#include <QRegularExpression>
 #include "qvalidator.h"
 #include "qevent.h"
 #include "qdebug.h"

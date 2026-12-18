@@ -1,8 +1,8 @@
 ﻿#pragma once
 #pragma execution_character_set("utf-8")
 
-#include <QtWidgets\QWidget>
-#include <QtWidgets\QDialog>
+#include <QtWidgets/QWidget>
+#include <QtWidgets/QDialog>
 #include "mytitlebar.h"
 
 //要继承QMainWindow，则需要把QWidget改为QMainWindow

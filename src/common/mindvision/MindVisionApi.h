@@ -2,7 +2,7 @@
 
 #include <QString>
 // MindVision headers use Windows base types (BYTE/BOOL/INT/UINT...).
-#include <winsock2.h>
+#include "MvWinCompat.h"
 #include "CameraDefine.h"
 #include "CameraStatus.h"
 

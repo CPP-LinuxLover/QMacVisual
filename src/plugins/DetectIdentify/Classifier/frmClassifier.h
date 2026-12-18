@@ -2,7 +2,7 @@
 
 #include <QDialog>
 #include "ui_frmClassifier.h"
-#include <opencv2\opencv.hpp>
+#include <opencv2/opencv.hpp>
 #include <opencv2/ml.hpp>
 #include <opencv2/xobjdetect.hpp>
 #include "mytitlebar.h"

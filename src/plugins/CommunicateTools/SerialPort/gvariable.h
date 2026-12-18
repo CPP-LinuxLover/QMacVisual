@@ -4,7 +4,7 @@
 #include <QPoint>
 #include <QPointF>
 #include <QSerialPort>
-#include <opencv2\opencv.hpp>
+#include <opencv2/opencv.hpp>
 
 class QToolBase;
 

@@ -197,8 +197,15 @@ void frmExtensionLibrary::slot_Message()
 void frmExtensionLibrary::on_btnPath_clicked()
 {
 	QString path_E = QDir::currentPath() + "/ExtLibrary/";
+#ifdef Q_OS_WIN
+	const QString extFilter = "*.dll";
+#elif defined(Q_OS_MACOS)
+	const QString extFilter = "*.dylib";
+#else
+	const QString extFilter = "*.so";
+#endif
 	QString file_name = QFileDialog::getOpenFileName(this,
-		tr("打开扩展库"), path_E, "*.dll");
+		tr("打开扩展库"), path_E, extFilter);
 	if (!file_name.isNull())
 	{				
 		//加载插件

@@ -29,7 +29,7 @@ endif()
 # Runtime deployment (Qt / OpenCV 5 / MindVision / data -> Bin/<Config>)
 # Declared after all runtime targets so it always runs last.
 # ---------------------------------------------------------------------------
-if(QMACVISUAL_DEPLOY_RUNTIME)
+if(QMACVISUAL_DEPLOY_RUNTIME AND WIN32)
     add_custom_target(qmv_deploy_runtime ALL
         COMMAND "${CMAKE_COMMAND}"
             "-DTARGET_FILE=$<TARGET_FILE:QMacVisual>"
@@ -43,6 +43,22 @@ if(QMACVISUAL_DEPLOY_RUNTIME)
             "-DDEPLOY_TEST_IMAGES=${QMACVISUAL_DEPLOY_TEST_IMAGES}"
             -P "${QMACVISUAL_SOURCE_ROOT}/cmake/QMacVisualDeploy.cmake"
         COMMENT "Deploying QMacVisual runtime (Qt/OpenCV5/MindVision/data)"
+        VERBATIM
+    )
+    add_dependencies(qmv_deploy_runtime QMacVisual)
+    get_property(_qmv_runtime_targets GLOBAL PROPERTY QMACVISUAL_RUNTIME_TARGETS)
+    if(_qmv_runtime_targets)
+        add_dependencies(qmv_deploy_runtime ${_qmv_runtime_targets})
+    endif()
+elseif(QMACVISUAL_DEPLOY_RUNTIME AND UNIX AND NOT APPLE)
+    add_custom_target(qmv_deploy_runtime ALL
+        COMMAND "${CMAKE_COMMAND}"
+            "-DTARGET_DIR=$<TARGET_FILE_DIR:QMacVisual>"
+            "-DCONFIG=$<CONFIG>"
+            "-DRUNTIME_DATA_DIR=${QMACVISUAL_RUNTIME_DATA_DIR}"
+            "-DDEPLOY_TEST_IMAGES=${QMACVISUAL_DEPLOY_TEST_IMAGES}"
+            -P "${QMACVISUAL_SOURCE_ROOT}/cmake/QMacVisualDeployLinux.cmake"
+        COMMENT "Deploying QMacVisual runtime data (Linux)"
         VERBATIM
     )
     add_dependencies(qmv_deploy_runtime QMacVisual)

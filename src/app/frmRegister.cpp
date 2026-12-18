@@ -6,6 +6,8 @@
 #endif
 #include <QStyle>
 #include "datavar.h"
+#include <QFile>
+#include <QSysInfo>
 
 frmRegister::frmRegister(QWidget* parent)
 	: QWidget(parent)
@@ -42,7 +44,11 @@ frmRegister::frmRegister(QWidget* parent)
 	QString key2 = getDiskSerialNumber();
 	str_key = key1.mid(0, 4) + "s" + key2.mid(3, key2.length() - 2) + "7" + key1.mid(key1.length() - 4, key1.length() - 1) + "6";
 	ui.txtSerialNumber->setText(str_key);
+#ifdef Q_OS_WIN
 	QSettings settings("HKEY_CURRENT_USER\\Software\\MyApp", QSettings::NativeFormat);
+#else
+	QSettings settings(QSettings::IniFormat, QSettings::UserScope, "QMacVisual", "registration");
+#endif
 	//读取注册表
 	value = settings.value("sn_code", "error").toString();
 	if (form_state != 1)
@@ -83,7 +89,11 @@ void frmRegister::on_btnCmdCheckID_clicked()
 	QString str_pw = GetKey(str_key);
 	if (str_input == "123")
 	{
-		QSettings settings("HKEY_CURRENT_USER\\Software\\MyApp", QSettings::NativeFormat);
+	#ifdef Q_OS_WIN
+	QSettings settings("HKEY_CURRENT_USER\\Software\\MyApp", QSettings::NativeFormat);
+#else
+	QSettings settings(QSettings::IniFormat, QSettings::UserScope, "QMacVisual", "registration");
+#endif
 		//写入注册表
 		settings.setValue("sn_code", str_pw);
 		QMessageBox msgBox(QMessageBox::Icon::NoIcon, "提示", "Registration is complete!");
@@ -91,6 +101,8 @@ void frmRegister::on_btnCmdCheckID_clicked()
 		msgBox.exec();
 		this->close();
 		this->deleteLater();
+		frmVisualLogo* fVisualLogo = new frmVisualLogo();
+		Q_UNUSED(fVisualLogo);
 
 	}
 	else
@@ -141,22 +153,65 @@ QString frmRegister::getWMIC(const QString& cmd)
 	return result;
 }
 
+static QString readSysFile(const QString& path)
+{
+	QFile f(path);
+	if (!f.open(QIODevice::ReadOnly))
+		return QString();
+	return QString::fromLatin1(f.readAll()).trimmed();
+}
+
+static QString machineIdFallback()
+{
+	QString id = readSysFile("/etc/machine-id");
+	if (id.isEmpty())
+		id = readSysFile("/var/lib/dbus/machine-id");
+	if (id.isEmpty())
+		id = QSysInfo::machineUniqueId().toHex();
+	return id;
+}
+
 QString frmRegister::getCpuSerialNumber()
 {
+#ifdef Q_OS_WIN
 	return getWMIC("wmic cpu get processorid");
+#else
+	QString v = readSysFile("/sys/class/dmi/id/product_uuid");
+	if (v.isEmpty() || v == "None")
+		v = machineIdFallback();
+	return v;
+#endif
 }
 
 QString frmRegister::getMotherboardSerialNumber()
 {
+#ifdef Q_OS_WIN
 	return getWMIC("wmic baseboard get serialnumber");
+#else
+	QString v = readSysFile("/sys/class/dmi/id/board_serial");
+	if (v.isEmpty() || v == "None")
+		v = machineIdFallback();
+	return v;
+#endif
 }
 
 QString frmRegister::getBIOSSerialNumber()
 {
+#ifdef Q_OS_WIN
 	return getWMIC("wmic bios get serialnumber");
+#else
+	QString v = readSysFile("/sys/class/dmi/id/bios_version");
+	if (v.isEmpty())
+		v = machineIdFallback();
+	return v;
+#endif
 }
 
 QString frmRegister::getDiskSerialNumber()
 {
+#ifdef Q_OS_WIN
 	return getWMIC("wmic diskdrive get serialnumber");
+#else
+	return machineIdFallback();
+#endif
 }
